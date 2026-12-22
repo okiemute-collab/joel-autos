@@ -1,0 +1,421 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | JOEL AUTOS</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6f8;
+            color: #172033;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            min-height: 85px;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #091522;
+            border-bottom: 1px solid rgba(234,179,8,0.3);
+        }
+
+        .logo {
+            color: #eab308;
+            font-size: 27px;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #eab308;
+        }
+
+        /* HERO */
+
+        .about-hero {
+            min-height: 470px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+
+            background:
+                linear-gradient(
+                    rgba(5,15,29,0.55),
+                    rgba(5,15,29,0.88)
+                ),
+                url("{% static 'cars/images/car_img.jpg' %}");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-content span {
+            color: #eab308;
+            font-size: 14px;
+            letter-spacing: 4px;
+            font-weight: bold;
+        }
+
+        .hero-content h1 {
+            color: white;
+            font-size: 52px;
+            margin: 20px 0;
+        }
+
+        .hero-content p {
+            color: #d1d5db;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        /* INTRODUCTION */
+
+        .about-intro {
+            max-width: 1050px;
+            margin: auto;
+            padding: 85px 25px;
+            text-align: center;
+        }
+
+        .about-intro h2 {
+            font-size: 34px;
+            color: #0b1728;
+            margin-bottom: 22px;
+        }
+
+        .about-intro p {
+            max-width: 850px;
+            margin: auto;
+            color: #64748b;
+            font-size: 16px;
+            line-height: 2;
+        }
+
+        .gold-line {
+            width: 65px;
+            height: 4px;
+            background: #eab308;
+            margin: 20px auto;
+        }
+
+        /* FEATURES */
+
+        .features-section {
+            padding: 70px 7%;
+            background: white;
+        }
+
+        .features-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .features-heading h2 {
+            color: #0b1728;
+            font-size: 32px;
+        }
+
+        .features-heading p {
+            color: #64748b;
+            margin-top: 12px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .feature-card {
+            padding: 40px 28px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-bottom: 4px solid #eab308;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+        }
+
+        .feature-number {
+            color: #eab308;
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            color: #0b1728;
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        /* CALL TO ACTION */
+
+        .about-cta {
+            background: #091522;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .about-cta h2 {
+            color: white;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .about-cta p {
+            color: #cbd5e1;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #eab308;
+            color: #091522;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .cta-btn:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #050d16;
+            padding: 25px 15px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        footer span {
+            color: #eab308;
+            font-weight: bold;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 750px) {
+
+            .navbar {
+                flex-direction: column;
+                padding: 22px 15px;
+                gap: 20px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 16px;
+            }
+
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            .hero-content p {
+                font-size: 16px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .about-intro h2,
+            .about-cta h2 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+        <h2 class="logo">JOEL AUTOS</h2>
+
+        <div class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'sell_car' %}">Sell a Car</a>
+            <a href="{% url 'about' %}">About Us</a>
+        </div>
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="about-hero">
+        <div class="hero-content">
+
+            <span>WHO WE ARE</span>
+
+            <h1>ABOUT JOEL AUTOS</h1>
+
+            <p>
+                Driving Excellence. Connecting You to Quality.
+                Discover a smarter way to buy and sell automobiles.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- INTRODUCTION -->
+
+    <section class="about-intro">
+
+        <h2>More Than Just a Car Marketplace</h2>
+
+        <div class="gold-line"></div>
+
+        <p>
+            At JOEL AUTOS, we believe finding the right vehicle
+            should be simple, convenient and reliable.
+
+            Our platform connects car buyers and sellers,
+            making it easier to discover automobiles, explore
+            available options and make informed decisions.
+
+            We are committed to creating a convenient experience
+            for everyone looking to buy or sell a vehicle.
+        </p>
+
+    </section>
+
+
+    <!-- FEATURES -->
+
+    <section class="features-section">
+
+        <div class="features-heading">
+            <h2>What Defines Us</h2>
+            <p>Our commitment to a better automobile marketplace.</p>
+        </div>
+
+        <div class="features">
+
+            <div class="feature-card">
+                <div class="feature-number">01</div>
+
+                <h3>Quality Selection</h3>
+
+                <p>
+                    Explore available vehicles with useful
+                    descriptions and details to help you
+                    understand your options.
+                </p>
+            </div>
+
+
+            <div class="feature-card">
+                <div class="feature-number">02</div>
+
+                <h3>Customer Focus</h3>
+
+                <p>
+                    We aim to make discovering and selling
+                    automobiles more convenient through
+                    a straightforward platform.
+                </p>
+            </div>
+
+
+            <div class="feature-card">
+                <div class="feature-number">03</div>
+
+                <h3>Simple Experience</h3>
+
+                <p>
+                    Browse vehicles, review their information
+                    and connect with sellers through one
+                    convenient marketplace.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+
+    <section class="about-cta">
+
+        <h2>Your Next Journey Starts Here</h2>
+
+        <p>
+            Explore available vehicles and discover
+            what JOEL AUTOS has to offer.
+        </p>
+
+        <a href="{% url 'home' %}" class="cta-btn">
+            EXPLORE OUR CARS
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>
+            © 2026 <span>JOEL AUTOS</span>.
+            All Rights Reserved.
+        </p>
+    </footer>
+
+</body>
+</html>

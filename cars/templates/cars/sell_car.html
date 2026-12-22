@@ -1,0 +1,105 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sell Your Car | JOEL AUTOS</title>
+    <link rel="stylesheet" href="{% static 'cars/style.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2 class="logo">JOEL AUTOS</h2>
+
+    <div class="nav-links">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'home' %}#cars">Browse Cars</a>
+        <a href="{% url 'about' %}">About Us</a>
+    </div>
+</nav>
+
+<section class="sell-section">
+
+    <h1>Sell Your Car</h1>
+
+    <p>List your vehicle on JOEL AUTOS and connect with potential buyers.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="{{ form.name.id_for_label }}">Car Name</label>
+                {{ form.name }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.brand.id_for_label }}">Brand</label>
+                {{ form.brand }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.model.id_for_label }}">Model</label>
+                {{ form.model }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.year.id_for_label }}">Year of Manufacture</label>
+                {{ form.year }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.price.id_for_label }}">Price (₦)</label>
+                {{ form.price }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.colour.id_for_label }}">Colour</label>
+                {{ form.colour }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.condition.id_for_label }}">Condition</label>
+                {{ form.condition }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.mileage.id_for_label }}">Mileage (km)</label>
+                {{ form.mileage }}
+            </div>
+
+            <div class="form-group full-width">
+                <label for="{{ form.description.id_for_label }}">Car Description</label>
+                {{ form.description }}
+            </div>
+
+            <div class="form-group full-width">
+                <label for="{{ form.image.id_for_label }}">Upload Car Image</label>
+                {{ form.image }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.seller_name.id_for_label }}">Seller's Name</label>
+                {{ form.seller_name }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.phone.id_for_label }}">Phone Number</label>
+                {{ form.phone }}
+            </div>
+
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Submit Car
+        </button>
+
+    </form>
+
+</section>
+
+</body>
+</html>

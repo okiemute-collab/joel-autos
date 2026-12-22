@@ -1,0 +1,109 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Welcome | JOEL AUTOS</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #071426;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .welcome-hero {
+            min-height: 65vh;
+            background:
+                linear-gradient(rgba(7,20,38,0.35), rgba(7,20,38,0.9)),
+                url("{% static 'cars/images/car_img.jpg' %}");
+
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .welcome-content {
+            padding: 55px 20px;
+            text-align: center;
+        }
+
+        .welcome-content h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            color: #eab308;
+        }
+
+        .welcome-content p {
+            font-size: 18px;
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+
+        .welcome-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .welcome-buttons a {
+            text-decoration: none;
+            padding: 15px 28px;
+            background: #eab308;
+            color: #071426;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .welcome-buttons a:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 600px) {
+            .welcome-content h1 {
+                font-size: 30px;
+            }
+
+            .welcome-content p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="welcome-hero"></section>
+
+    <section class="welcome-content">
+        <h1>WELCOME TO JOEL AUTOS</h1>
+
+        <p>Your trusted destination for quality automobiles.</p>
+
+        <div class="welcome-buttons">
+            <a href="{% url 'home' %}">Browse Cars</a>
+            <a href="/login/">Login</a>
+            <a href="/register/">Register</a>
+        </div>
+    </section>
+
+</body>
+</html>

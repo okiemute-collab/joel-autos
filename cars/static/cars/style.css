@@ -1,0 +1,376 @@
+
+/* ==========================
+   GLOBAL RESET
+========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f6f8;
+    color: #172033;
+}
+
+
+/* ==========================
+   NAVIGATION BAR
+========================== */
+
+.navbar {
+    width: 100%;
+    min-height: 85px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0b1118;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.logo {
+    color: #eab308;
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #eab308;
+}
+
+.nav-links a:nth-child(6) {
+    background: transparent;
+    border: 1px solid #eab308;
+    padding: 10px 20px;
+    border-radius: 5px;
+}
+
+.nav-links a:nth-child(6):hover {
+    background: #eab308;
+    color: #071426;
+}
+
+
+/* ==========================
+   HOMEPAGE HERO
+========================== */
+
+.hero {
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+    background:
+        linear-gradient(rgba(7, 17, 30, 0.65),
+        rgba(7, 17, 30, 0.85)),
+        url("images/car_img.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    color: #d1d5db;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.hero-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 14px 28px;
+    background: #eab308;
+    color: #071426;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.hero-btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+
+/* ==========================
+   CAR LISTINGS
+========================== */
+
+.cars-section {
+    padding: 70px 6%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading h1 {
+    font-size: 32px;
+    color: #0b1728;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: #64748b;
+}
+
+.car-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+}
+
+.car-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.car-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.13);
+}
+
+.car-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.car-card h2 {
+    font-size: 21px;
+    margin: 18px;
+    color: #0b1728;
+}
+
+.car-card p {
+    margin: 10px 18px;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+
+/* ==========================
+   VIEW DETAILS BUTTON
+========================== */
+
+.details-btn {
+    display: inline-block;
+    margin: 15px 18px 20px;
+    padding: 11px 20px;
+    background: #0b1728;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.details-btn:hover {
+    background: #eab308;
+    color: #071426;
+}
+
+
+/* ==========================
+   CAR DETAIL PAGE
+========================== */
+
+.car-detail {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding: 70px 8%;
+    align-items: center;
+    background: white;
+}
+
+.car-detail-image {
+    flex: 1 1 400px;
+}
+
+.car-detail-image img {
+    width: 100%;
+    max-height: 450px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.car-detail-info {
+    flex: 1 1 350px;
+}
+
+.car-detail-info h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #0b1728;
+}
+
+.car-detail-info h2 {
+    color: #b8860b;
+    margin-bottom: 20px;
+}
+
+.car-detail-info p {
+    margin-bottom: 14px;
+    color: #475569;
+    line-height: 1.7;
+}
+
+.car-detail-info h3 {
+    margin-top: 20px;
+    color: #0b1728;
+}
+
+
+/* ==========================
+   SELL CAR PAGE
+========================== */
+
+.sell-section {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+}
+
+.sell-section h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #0b1728;
+}
+
+.sell-section p {
+    margin-bottom: 18px;
+}
+
+.sell-section label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #334155;
+}
+
+.sell-section input,
+.sell-section select,
+.sell-section textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-size: 15px;
+    outline: none;
+}
+
+.sell-section input:focus,
+.sell-section select:focus,
+.sell-section textarea:focus {
+    border-color: #eab308;
+}
+
+.sell-section textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.sell-section button {
+    width: 100%;
+    padding: 15px;
+    background: #0b1728;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.sell-section button:hover {
+    background: #eab308;
+    color: #071426;
+}
+
+
+/* ==========================
+   RESPONSIVE DESIGN
+========================== */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        padding: 20px 5%;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .hero {
+        min-height: 400px;
+        padding: 50px 6%;
+    }
+
+    .hero-content h1 {
+        font-size: 30px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    .cars-section {
+        padding: 45px 5%;
+    }
+
+    .car-detail {
+        padding: 40px 5%;
+    }
+
+    .sell-section {
+        margin: 25px 12px;
+        padding: 22px;
+    }
+}

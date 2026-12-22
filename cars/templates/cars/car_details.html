@@ -1,0 +1,49 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ car.name }} | JOEL AUTOS</title>
+    <link rel="stylesheet" href="{% static 'cars/style.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2 class="logo">JOEL AUTOS</h2>
+
+    <div class="nav-links">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'home' %}#cars">Browse Cars</a>
+        <a href="{% url 'sell_car' %}">Sell a Car</a>
+    </div>
+</nav>
+
+<section class="car-detail">
+
+    <div class="car-detail-image">
+        <img src="{{ car.image.url }}" alt="{{ car.name }}">
+    </div>
+
+    <div class="car-detail-info">
+        <h1>{{ car.name }}</h1>
+
+        <h2>₦{{ car.price }}</h2>
+
+        <p><strong>Brand:</strong> {{ car.brand }}</p>
+        <p><strong>Colour:</strong> {{ car.colour }}</p>
+        <p><strong>Year:</strong> {{ car.year }}</p>
+
+        <h3>Description</h3>
+        <p>{{ car.description }}</p>
+
+        <a href="{% url 'home' %}" class="hero-btn">
+            Back to Collection
+        </a>
+    </div>
+
+</section>
+
+</body>
+</html>

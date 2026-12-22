@@ -1,0 +1,65 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOEL AUTOS | Car Marketplace</title>
+    <link rel="stylesheet" href="{% static 'cars/style.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2 class="logo">JOEL AUTOS</h2>
+
+    <div class="nav-links">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="#cars">Browse Cars</a>
+        <a href="{% url 'sell_car' %}">Sell a Car</a>
+        <a href="{% url 'about' %}">About Us</a>
+        <a href="{% url 'contact' %}">Contact</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Find Your Dream Car</h1>
+        <p>
+            Discover premium vehicles from the world's
+            finest automotive brands.
+        </p>
+        <a href="#cars" class="hero-btn">Explore Cars</a>
+    </div>
+</section>
+
+<section class="cars-section" id="cars">
+    <div class="section-heading">
+        <h2>Explore Our Collection</h2>
+        <p>Discover our selection of premium vehicles.</p>
+    </div>
+
+    <div class="car-grid">
+        {% for x in cars %}
+        <div class="car-card">
+            <img src="{{ x.image.url }}" alt="{{ x.name }}">
+
+            <h2>{{ x.name }}</h2>
+            <p>Brand: {{ x.brand }}</p>
+            <p>Colour: {{ x.colour }}</p>
+            <p>Year: {{ x.year }}</p>
+            <p>Price: ₦{{ x.price }}</p>
+            <p>{{ x.description }}</p>
+
+            <a href="{% url 'car_detail' x.id %}" class="details-btn">
+                View Details
+            </a>
+        </div>
+        {% empty %}
+        <p>No cars are currently available.</p>
+        {% endfor %}
+    </div>
+</section>
+
+</body>
+</html>
