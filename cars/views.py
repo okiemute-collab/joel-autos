@@ -15,9 +15,11 @@ def welcome(request):
 
 
 # REGISTER PAGE
+
 def register(request):
     if request.method == 'POST':
         username = request.POST.get('username')
+        email = request.POST.get('email')
         password = request.POST.get('password')
         confirm_password = request.POST.get('confirm_password')
 
@@ -29,8 +31,13 @@ def register(request):
             messages.error(request, 'Username already exists.')
             return redirect('register')
 
+        if User.objects.filter(email=email).exists():
+            messages.error(request, 'Email already exists.')
+            return redirect('register')
+
         user = User.objects.create_user(
             username=username,
+            email=email,
             password=password
         )
 
